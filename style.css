@@ -181,3 +181,68 @@ h3 {
 .vote-button:hover {
   background-color: #c62f3b;  /* a little darker when the mouse is over it */
 }
+
+/* ---------- Goals box on the Learning Log ---------- */
+
+.goals {
+  border-top: 5px solid #1d3557;
+}
+
+.goal-list {
+  list-style: none;          /* hide the normal bullets */
+  padding: 0;
+}
+
+.goal-list li {
+  padding: 6px 0;
+}
+
+/* "::before" adds content in front of each item. Here it's an empty box. */
+.goal-list li::before {
+  content: "☐";
+  display: inline-block;     /* keeps the crossed-out line off the check mark */
+  width: 1.4em;
+  font-size: 1.2em;
+  color: #1d3557;
+}
+
+/* Finished goals: green check, grey crossed-out text. */
+.goal-list li.done {
+  color: #888;
+  text-decoration: line-through;
+}
+
+.goal-list li.done::before {
+  content: "✔";
+  color: #2a9d8f;
+  text-decoration: none;
+}
+
+/* ---------- Tags on log entries ---------- */
+
+.tags {
+  margin: -6px 0 10px;
+}
+
+/* When tags sit above the date, don't pull the date up into them. */
+.entry .tags + .date {
+  margin-top: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75em;
+  font-weight: bold;
+  text-transform: uppercase; /* shows the text in capitals */
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 12px;       /* fully rounded "pill" shape */
+  color: white;
+  margin-right: 6px;
+}
+
+/* One color per kind of tag. */
+.tag-gear    { background-color: #6c757d; }
+.tag-license { background-color: #1d3557; }
+.tag-air     { background-color: #e63946; }
+.tag-site    { background-color: #2a9d8f; }

@@ -28,6 +28,24 @@
   <main>
 
     <!--
+      GOALS BOX
+      Each goal is a list item. Add class="done" to a goal when you finish it,
+      and the CSS turns its box into a green check mark and greys out the text.
+    -->
+    <section class="goals">
+      <h2>Goals</h2>
+      <ul class="goal-list">
+        <li class="done">Pass my Technician exam</li>
+        <li class="done">Get a vanity callsign</li>
+        <li class="done">Build my own website</li>
+        <li>Make my first contact</li>
+        <li>Check into a local net</li>
+        <li>Get a mobile radio</li>
+        <li>Upgrade to General</li>
+      </ul>
+    </section>
+
+    <!--
       Each entry is an <article>. To add a new entry, copy one whole
       <article> ... </article> block, paste it at the TOP of the list,
       and change the date and text. Newest entries go first.
@@ -35,6 +53,8 @@
 
     <article class="entry">
       <h2>Building this website</h2>
+      <!-- Tags: small colored labels. Use tag-gear, tag-license, tag-air or tag-site. -->
+      <p class="tags"><span class="tag tag-site">Website</span></p>
       <p class="date">December 18, 2026</p>
       <p>
         Started building K9BAN.net from scratch to learn HTML and CSS, and to have
@@ -44,6 +64,7 @@
 
     <article class="entry">
       <h2>New callsign: K9BAN</h2>
+      <p class="tags"><span class="tag tag-license">License</span></p>
       <p class="date">November 17, 2026</p>
       <p>
         My new callsign K9BAN became official, replacing my first call, KF0ZYE.
@@ -52,6 +73,7 @@
     </article>
     <article class="entry">
       <h2>Passed my Technician exam</h2>
+      <p class="tags"><span class="tag tag-license">License</span></p>
       <p class="date">October 19, 2026</p>
       <p>
         Took my Technician exam online through a PARC remote testing session and
