@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote - K9BAN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>K9BAN</h1>
+    <p class="tagline">Amateur radio station &middot; New ham, learning as I go</p>
+  </header>
+
+  <!--
+    The menu (<nav> means "navigation"). Every page has a copy of this same menu.
+    Each <a href="..."> links to another file in the same folder.
+    class="active" marks the page you're on so the CSS can highlight it.
+  -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="station.html">My Station</a>
+    <a href="log.html">Learning Log</a>
+    <a href="vote.html" class="active">Vote</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+
+    <section>
+      <h2>Help me choose my next radio!</h2>
+      <p>
+        Still deciding. What do you recommend? D-STAR and System Fusion have
+        roughly equal repeater coverage between Fountain and Los Alamos, so
+        either one would work for my travels.
+      </p>
+
+      <!--
+        Vote form. Instead of opening an email, a little JavaScript program
+        (vote.js) sends the vote to my vote helper on Cloudflare, which
+        saves it, counts it, and emails me in the background.
+      -->
+      <form id="vote-form">
+        <div class="vote-row">
+          <!-- A <label> wrapped around a radio button makes the whole box clickable. -->
+          <label class="vote-box">
+            <input type="radio" name="radio" value="id-5200a" required>
+            <h4>Icom ID-5200A</h4>
+            <p>D-STAR digital</p>
+            <!-- vote.js fills in this number -->
+            <p class="vote-count"><span data-count="id-5200a">&ndash;</span> votes</p>
+          </label>
+          <label class="vote-box">
+            <input type="radio" name="radio" value="ftm-510dr" required>
+            <h4>Yaesu FTM-510DR ASP</h4>
+            <p>System Fusion digital</p>
+            <p class="vote-count"><span data-count="ftm-510dr">&ndash;</span> votes</p>
+          </label>
+        </div>
+
+        <label class="field-label" for="vote-callsign">Your callsign (optional)</label>
+        <input type="text" id="vote-callsign" name="callsign" maxlength="12" placeholder="e.g. N0CALL">
+
+        <label class="field-label" for="vote-comment">Why this one? (optional)</label>
+        <textarea id="vote-comment" name="comment" maxlength="500" rows="3"
+                  placeholder="Tell me why you'd pick it"></textarea>
+
+        <button type="submit" class="vote-button">Vote</button>
+        <!-- vote.js shows "Thanks for voting!" or an error message here -->
+        <p id="vote-message" class="note"></p>
+      </form>
+
+      <!-- What voters are saying. vote.js fills in this list. -->
+      <h3>What voters are saying</h3>
+      <ul id="vote-comments" class="comment-list">
+        <li>No comments yet. Be the first!</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Loads the JavaScript that powers the vote form. -->
+  <script src="vote.js"></script>
+
+  <footer>
+    <p>73 de K9BAN</p>
+  </footer>
+
+</body>
+</html>

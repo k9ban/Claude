@@ -22,6 +22,7 @@
     <a href="index.html">Home</a>
     <a href="station.html" class="active">My Station</a>
     <a href="log.html">Learning Log</a>
+    <a href="vote.html">Vote</a>
     <a href="contact.html">Contact</a>
   </nav>
 
@@ -70,51 +71,9 @@
       -->
       <h3>Next up</h3>
       <p>
-        Still deciding. What do you recommend? D-STAR and System Fusion have
-        roughly equal repeater coverage between Fountain and Los Alamos, so
-        either one would work for my travels.
+        Still deciding between the Icom ID-5200A and the Yaesu FTM-510DR.
+        <a href="vote.html">Help me choose: cast your vote!</a>
       </p>
-
-      <!--
-        Vote form. Instead of opening an email, a little JavaScript program
-        (vote.js) sends the vote to my vote helper on Cloudflare, which
-        saves it, counts it, and emails me in the background.
-      -->
-      <form id="vote-form">
-        <div class="vote-row">
-          <!-- A <label> wrapped around a radio button makes the whole box clickable. -->
-          <label class="vote-box">
-            <input type="radio" name="radio" value="id-5200a" required>
-            <h4>Icom ID-5200A</h4>
-            <p>D-STAR digital</p>
-            <!-- vote.js fills in this number -->
-            <p class="vote-count"><span data-count="id-5200a">&ndash;</span> votes</p>
-          </label>
-          <label class="vote-box">
-            <input type="radio" name="radio" value="ftm-510dr" required>
-            <h4>Yaesu FTM-510DR ASP</h4>
-            <p>System Fusion digital</p>
-            <p class="vote-count"><span data-count="ftm-510dr">&ndash;</span> votes</p>
-          </label>
-        </div>
-
-        <label class="field-label" for="vote-callsign">Your callsign (optional)</label>
-        <input type="text" id="vote-callsign" name="callsign" maxlength="12" placeholder="e.g. N0CALL">
-
-        <label class="field-label" for="vote-comment">Why this one? (optional)</label>
-        <textarea id="vote-comment" name="comment" maxlength="500" rows="3"
-                  placeholder="Tell me why you'd pick it"></textarea>
-
-        <button type="submit" class="vote-button">Vote</button>
-        <!-- vote.js shows "Thanks for voting!" or an error message here -->
-        <p id="vote-message" class="note"></p>
-      </form>
-
-            <!-- What voters are saying. vote.js fills in this list. -->
-      <h3>What voters are saying</h3>
-      <ul id="vote-comments" class="comment-list">
-        <li>No comments yet. Be the first!</li>
-      </ul>
 
       <h3>Radios, someday</h3>
       <ol>
@@ -132,9 +91,6 @@
     </section>
 
   </main>
-
-  <!-- Loads the JavaScript that powers the vote form. -->
-  <script src="vote.js"></script>
 
   <footer>
     <p>73 de K9BAN</p>
