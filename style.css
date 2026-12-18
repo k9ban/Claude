@@ -300,3 +300,16 @@ h3 {
   text-align: center;
   border-top: 5px solid #e63946;
 }
+
+/* ---------- Voter comments on My Station ---------- */
+.comment-list {
+  list-style: none; /* no bullet dots */
+  padding: 0;
+}
+.comment-list li {
+  background: #f1f4f8;
+  border-left: 4px solid #1d3557; /* navy stripe on the left */
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
