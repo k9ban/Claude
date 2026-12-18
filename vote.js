@@ -53,6 +53,7 @@ form.addEventListener("submit", async (event) => {
     if (response.ok) {
       message.textContent = "Thanks for voting! 73";
       form.reset();
+            showComments(); // refresh the list after a new vote
     } else {
       message.textContent = result.error || "Something went wrong. Please try again.";
     }
@@ -61,3 +62,24 @@ form.addEventListener("submit", async (event) => {
   }
   button.disabled = false;
 });
+
+// 3. Show the newest comments under the form.
+function showComments() {
+  fetch(VOTE_API + "/comments")
+    .then((response) => response.json())
+    .then((comments) => {
+      if (comments.length === 0) return; // keep "No comments yet"
+      const list = document.getElementById("vote-comments");
+      list.innerHTML = ""; // clear the list
+      for (const c of comments) {
+        const item = document.createElement("li");
+        // textContent shows text exactly as typed, so nobody can sneak code onto the page
+        item.textContent = `"${c.comment}" (${c.callsign || "Anonymous"}, voted ${c.radio})`;
+        list.appendChild(item);
+      }
+    })
+    .catch(() => {});
+}
+
+showComments(); // run it when the page opens
+
