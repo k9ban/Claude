@@ -10,7 +10,7 @@
 
   Votes are stored in a D1 database (Cloudflare's free SQL database),
   which is connected to this Worker under the name "DB".
-  Email goes out through the "EMAIL" binding.
+  Email goes out through SMTP2GO, using the SMTP2GO_API_KEY secret.
 */
 
 // The only radios people are allowed to vote for.
@@ -74,21 +74,31 @@ export default {
 
       const totals = await getTotals(env);
 
-      // Email Brent in the background. If email fails, the vote still counts.
+      // Email Brent in the background through SMTP2GO.
+      // If email fails, the vote still counts.
       try {
-        await env.EMAIL.send({
-          to: env.NOTIFY_TO,
-          from: env.NOTIFY_FROM,
-          subject: `New radio vote: ${RADIOS[radio]}`,
-          text:
-            `Someone voted for the ${RADIOS[radio]}.\n\n` +
-            `Callsign: ${callsign || "(not given)"}\n` +
-            `Comment: ${comment || "(none)"}\n\n` +
-            `Totals so far:\n` +
-            Object.entries(RADIOS).map(([id, name]) => `  ${name}: ${totals[id]}`).join("\n"),
+        const res = await fetch("https://api.smtp2go.com/v3/email/send", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            // The API key is stored as a secret in Cloudflare, never in this code.
+            "X-Smtp2go-Api-Key": env.SMTP2GO_API_KEY,
+          },
+          body: JSON.stringify({
+            sender: env.NOTIFY_FROM,
+            to: [env.NOTIFY_TO],
+            subject: `New radio vote: ${RADIOS[radio]}`,
+            text_body:
+              `Someone voted for the ${RADIOS[radio]}.\n\n` +
+              `Callsign: ${callsign || "(not given)"}\n` +
+              `Comment: ${comment || "(none)"}\n\n` +
+              `Totals so far:\n` +
+              Object.entries(RADIOS).map(([id, name]) => `  ${name}: ${totals[id]}`).join("\n"),
+          }),
         });
+        if (!res.ok) console.error("Email failed:", res.status, await res.text());
       } catch (err) {
-        console.error("Email failed:", err.code, err.message);
+        console.error("Email failed:", err.message);
       }
 
       return json({ ok: true, totals }, cors);
