@@ -136,3 +136,48 @@ h3 {
   color: #e63946;
   margin-bottom: 4px;
 }
+
+/* ---------- Vote boxes on My Station ---------- */
+
+/* "flex" lines the boxes up side by side. "wrap" stacks them on narrow phone screens. */
+.vote-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;                 /* space between the boxes */
+  margin-bottom: 10px;
+}
+
+.vote-box {
+  flex: 1;                   /* each box takes an equal share of the width */
+  min-width: 200px;
+  border: 2px solid #1d3557;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.vote-box h4 {
+  margin: 0;
+  color: #1d3557;
+  font-size: 1.1em;
+}
+
+.vote-box p {
+  margin: 4px 0 14px;
+  color: #666;
+}
+
+/* Make the link look like a button. */
+.vote-button {
+  display: inline-block;
+  background-color: #e63946;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.vote-button:hover {
+  background-color: #c62f3b;  /* a little darker when the mouse is over it */
+}
