@@ -6,6 +6,7 @@
 
   It does two jobs:
     GET  /results  -> returns how many votes each radio has
+    GET  /comments -> returns the 10 newest comments, to show on the site
     POST /vote     -> saves a vote (and optional comment), then emails Brent
 
   Votes are stored in a D1 database (Cloudflare's free SQL database),
@@ -39,6 +40,20 @@ export default {
 
     if (url.pathname === "/results" && request.method === "GET") {
       return json(await getTotals(env), cors);
+    }
+
+    if (url.pathname === "/comments" && request.method === "GET") {
+      // Only votes that left a comment, newest first.
+      const { results } = await env.DB.prepare(
+        "SELECT radio, callsign, comment, created_at FROM votes WHERE comment <> '' ORDER BY id DESC LIMIT 10"
+      ).all();
+      const comments = results.map((row) => ({
+        radio: RADIOS[row.radio] || row.radio,
+        callsign: row.callsign || "",
+        comment: row.comment,
+        date: (row.created_at || "").slice(0, 10),
+      }));
+      return json(comments, cors);
     }
 
     if (url.pathname === "/vote" && request.method === "POST") {
