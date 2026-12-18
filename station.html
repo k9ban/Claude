@@ -76,23 +76,39 @@
       </p>
 
       <!--
-        Vote boxes. Each button is really a link ("mailto:") that opens the
-        visitor's email app with the To and Subject already filled in, so
-        every vote lands in my inbox. The "?subject=" part sets the subject,
-        and "%20" is how a space is written inside a link.
+        Vote form. Instead of opening an email, a little JavaScript program
+        (vote.js) sends the vote to my vote helper on Cloudflare, which
+        saves it, counts it, and emails me in the background.
       -->
-      <div class="vote-row">
-        <div class="vote-box">
-          <h4>Icom ID-5200A</h4>
-          <p>D-STAR digital</p>
-          <a class="vote-button" href="mailto:Brent@K9BAN.net?subject=Radio%20vote:%20Icom%20ID-5200A">Vote for this one</a>
+      <form id="vote-form">
+        <div class="vote-row">
+          <!-- A <label> wrapped around a radio button makes the whole box clickable. -->
+          <label class="vote-box">
+            <input type="radio" name="radio" value="id-5200a" required>
+            <h4>Icom ID-5200A</h4>
+            <p>D-STAR digital</p>
+            <!-- vote.js fills in this number -->
+            <p class="vote-count"><span data-count="id-5200a">&ndash;</span> votes</p>
+          </label>
+          <label class="vote-box">
+            <input type="radio" name="radio" value="ftm-510dr" required>
+            <h4>Yaesu FTM-510DR ASP</h4>
+            <p>System Fusion digital</p>
+            <p class="vote-count"><span data-count="ftm-510dr">&ndash;</span> votes</p>
+          </label>
         </div>
-        <div class="vote-box">
-          <h4>Yaesu FTM-510DR ASP</h4>
-          <p>System Fusion digital</p>
-          <a class="vote-button" href="mailto:Brent@K9BAN.net?subject=Radio%20vote:%20Yaesu%20FTM-510DR">Vote for this one</a>
-        </div>
-      </div>
+
+        <label class="field-label" for="vote-callsign">Your callsign (optional)</label>
+        <input type="text" id="vote-callsign" name="callsign" maxlength="12" placeholder="e.g. N0CALL">
+
+        <label class="field-label" for="vote-comment">Why this one? (optional)</label>
+        <textarea id="vote-comment" name="comment" maxlength="500" rows="3"
+                  placeholder="Tell me why you'd pick it"></textarea>
+
+        <button type="submit" class="vote-button">Vote</button>
+        <!-- vote.js shows "Thanks for voting!" or an error message here -->
+        <p id="vote-message" class="note"></p>
+      </form>
 
       <h3>Radios, someday</h3>
       <ol>
@@ -110,6 +126,9 @@
     </section>
 
   </main>
+
+  <!-- Loads the JavaScript that powers the vote form. -->
+  <script src="vote.js"></script>
 
   <footer>
     <p>73 de K9BAN</p>

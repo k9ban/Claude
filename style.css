@@ -148,6 +148,7 @@ h3 {
 }
 
 .vote-box {
+  cursor: pointer;           /* shows a hand when hovering, since the box is clickable */
   flex: 1;                   /* each box takes an equal share of the width */
   min-width: 200px;
   border: 2px solid #1d3557;
@@ -246,3 +247,50 @@ h3 {
 .tag-license { background-color: #1d3557; }
 .tag-air     { background-color: #e63946; }
 .tag-site    { background-color: #2a9d8f; }
+
+/* ---------- Vote form ---------- */
+
+/* Hide the small round radio button; the whole box acts as the button instead. */
+.vote-box input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+/* ":has(:checked)" means "a box whose radio button is selected". */
+.vote-box:has(input:checked) {
+  background-color: #eaf0f8;
+  border-color: #e63946;
+  box-shadow: 0 0 0 2px #e63946;
+}
+
+.vote-count {
+  font-weight: bold;
+  color: #1d3557 !important;
+}
+
+.field-label {
+  display: block;
+  font-weight: bold;
+  margin: 14px 0 4px;
+}
+
+#vote-form input[type="text"],
+#vote-form textarea {
+  width: 100%;
+  box-sizing: border-box;    /* makes the width include padding, so it doesn't overflow */
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#vote-form .vote-button {
+  margin-top: 14px;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+#vote-form .vote-button:disabled {
+  opacity: 0.6;
+}
