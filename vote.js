@@ -73,8 +73,12 @@ function showComments() {
       list.innerHTML = ""; // clear the list
       for (const c of comments) {
         const item = document.createElement("li");
+        // Callsign first, in bold (or "Anonymous" if they left it blank)
+        const who = document.createElement("strong");
         // textContent shows text exactly as typed, so nobody can sneak code onto the page
-        item.textContent = `"${c.comment}" (${c.callsign || "Anonymous"}, voted ${c.radio})`;
+        who.textContent = (c.callsign || "Anonymous") + ": ";
+        // Then the comment and which radio they picked
+        item.append(who, `"${c.comment}" (voted ${c.radio})`);
         list.appendChild(item);
       }
     })
