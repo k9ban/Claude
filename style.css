@@ -1,0 +1,66 @@
+/*
+  This is the stylesheet. It tells the browser how things should LOOK.
+  Each block starts with a "selector" (which part of the page to style),
+  then lists "property: value;" pairs inside curly braces.
+*/
+
+/* "body" styles the whole page. */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8; /* light gray background */
+  color: #222;               /* dark gray text, easier on the eyes than pure black */
+  line-height: 1.6;          /* space between lines of text */
+}
+
+/* The banner at the top. */
+header {
+  background-color: #1d3557; /* dark navy blue */
+  color: white;
+  text-align: center;
+  padding: 40px 20px;        /* space inside the box: top/bottom, left/right */
+}
+
+header h1 {
+  margin: 0;
+  font-size: 3em;            /* "em" is relative to normal text size: 3x bigger */
+  letter-spacing: 4px;
+}
+
+/* A "class" lets us style one specific element. In the HTML it's class="tagline". */
+.tagline {
+  margin: 8px 0 0;
+  opacity: 0.85;
+}
+
+/* Keep the content in a readable column in the middle of the screen. */
+main {
+  max-width: 750px;
+  margin: 30px auto;         /* "auto" on left/right centers it */
+  padding: 0 20px;
+}
+
+/* Each section becomes a white card. */
+section {
+  background-color: white;
+  border-radius: 8px;        /* rounded corners */
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); /* soft shadow */
+}
+
+h2 {
+  color: #1d3557;
+  margin-top: 0;
+}
+
+a {
+  color: #e63946;            /* red links */
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 0.9em;
+}

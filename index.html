@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  Welcome to your first web page!
+  Anything between these arrow markers is a COMMENT. Browsers ignore comments,
+  so we use them to leave notes for ourselves.
+
+  A web page is made of "tags" like <h1> ... </h1>. The opening tag starts a
+  piece of content and the closing tag (with the slash) ends it.
+-->
+<html lang="en">
+
+<!-- The <head> holds settings about the page. Nothing in here shows on screen. -->
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit nicely on phones. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The title is what shows in the browser tab. -->
+  <title>K9BAN - Amateur Radio</title>
+  <!-- This links our stylesheet, the file that controls colors and layout. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- The <body> holds everything you actually see on the page. -->
+<body>
+
+  <!-- The header is the big banner at the top. -->
+  <header>
+    <h1>K9BAN</h1>
+    <p class="tagline">Amateur radio station &middot; New ham, learning as I go</p>
+  </header>
+
+  <!-- <main> holds the main content of the page. -->
+  <main>
+
+    <!-- Each <section> is one block of content with its own heading (<h2>). -->
+    <section>
+      <h2>Welcome</h2>
+      <!-- <p> means "paragraph". -->
+      <p>
+        Hi, I'm (your first name), and K9BAN is my amateur radio callsign. I'm brand new to
+        ham radio, and this site is where I'll share what I learn along the way.
+      </p>
+    </section>
+
+    <section>
+      <h2>About my station</h2>
+      <!-- <ul> is a bulleted list, and each <li> is one bullet. -->
+      <ul>
+        <li><strong>Callsign:</strong> K9BAN</li>
+        <li><strong>License class:</strong> (fill in: Technician, General or Extra)</li>
+        <li><strong>Location:</strong> (fill in: state or grid square)</li>
+        <li><strong>Radio:</strong> (fill in when you know)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>
+        Want to say hi or confirm a contact? Email me at
+        <!-- <a> makes a link. "mailto:" opens the visitor's email app. -->
+        <a href="mailto:you@k9ban.net">you@k9ban.net</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- The footer sits at the very bottom of the page. -->
+  <footer>
+    <p>73 de K9BAN</p>
+  </footer>
+
+</body>
+</html>
