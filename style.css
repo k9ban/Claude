@@ -294,3 +294,9 @@ h3 {
 #vote-form .vote-button:disabled {
   opacity: 0.6;
 }
+
+/* ---------- Call-to-action box on the home page ---------- */
+.cta {
+  text-align: center;
+  border-top: 5px solid #e63946;
+}
