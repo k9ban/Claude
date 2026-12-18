@@ -130,3 +130,9 @@ th {
   font-size: 0.9em;
   margin-top: -10px;
 }
+
+/* Smaller headings inside a card, used on the wish list. */
+h3 {
+  color: #e63946;
+  margin-bottom: 4px;
+}
