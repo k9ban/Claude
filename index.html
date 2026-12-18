@@ -1,71 +1,62 @@
 <!DOCTYPE html>
 <!--
-  Welcome to your first web page!
-  Anything between these arrow markers is a COMMENT. Browsers ignore comments,
-  so we use them to leave notes for ourselves.
+  HOME PAGE (index.html)
+  Web servers show the file named "index.html" first, so this is the front door
+  of your site. The other pages are station.html, log.html and contact.html.
 
-  A web page is made of "tags" like <h1> ... </h1>. The opening tag starts a
-  piece of content and the closing tag (with the slash) ends it.
+  Comments like this one are notes for you. Browsers ignore them.
 -->
 <html lang="en">
-
-<!-- The <head> holds settings about the page. Nothing in here shows on screen. -->
 <head>
   <meta charset="UTF-8">
-  <!-- This line makes the page fit nicely on phones. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- The title is what shows in the browser tab. -->
   <title>K9BAN - Amateur Radio</title>
-  <!-- This links our stylesheet, the file that controls colors and layout. -->
   <link rel="stylesheet" href="style.css">
 </head>
-
-<!-- The <body> holds everything you actually see on the page. -->
 <body>
 
-  <!-- The header is the big banner at the top. -->
   <header>
     <h1>K9BAN</h1>
     <p class="tagline">Amateur radio station &middot; New ham, learning as I go</p>
   </header>
 
-  <!-- <main> holds the main content of the page. -->
+  <!--
+    The menu (<nav> means "navigation"). Every page has a copy of this same menu.
+    Each <a href="..."> links to another file in the same folder.
+    class="active" marks the page you're on so the CSS can highlight it.
+  -->
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="station.html">My Station</a>
+    <a href="log.html">Learning Log</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
   <main>
 
-    <!-- Each <section> is one block of content with its own heading (<h2>). -->
     <section>
       <h2>Welcome</h2>
-      <!-- <p> means "paragraph". -->
       <p>
         Hi, I'm Brent Nelson, and K9BAN is my amateur radio callsign. I'm brand new to
         ham radio, and this site is where I'll share what I learn along the way.
       </p>
-    </section>
-
-    <section>
-      <h2>About my station</h2>
-      <!-- <ul> is a bulleted list, and each <li> is one bullet. -->
-      <ul>
-        <li><strong>Callsign:</strong> K9BAN</li>
-        <li><strong>License class:</strong> Technician</li>
-        <!-- A grid square is a short code hams use to share their location. -->
-        <li><strong>Locations:</strong> Fountain, CO (grid DM78) and Los Alamos, NM (grid DM65)</li>
-        <li><strong>Radio:</strong> Yaesu FT-4XR (2 m / 70 cm handheld)</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
       <p>
-        Want to say hi or confirm a contact? Email me at
-        <!-- <a> makes a link. "mailto:" opens the visitor's email app. -->
-        <a href="mailto:Brent@K9BAN.net">Brent@K9BAN.net</a>.
+        I'm a Technician class operator splitting my time between Fountain, Colorado
+        and Los Alamos, New Mexico.
       </p>
     </section>
 
+    <section>
+      <h2>Around the site</h2>
+      <!-- A list of links, so visitors know where to go next. -->
+      <ul>
+        <li><a href="station.html">My Station</a>: the radio I use and where I operate from</li>
+        <li><a href="log.html">Learning Log</a>: notes and milestones as I learn</li>
+        <li><a href="contact.html">Contact</a>: how to reach me or confirm a contact</li>
+      </ul>
+    </section>
   </main>
 
-  <!-- The footer sits at the very bottom of the page. -->
   <footer>
     <p>73 de K9BAN</p>
   </footer>

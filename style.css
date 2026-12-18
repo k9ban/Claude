@@ -64,3 +64,69 @@ footer {
   color: #666;
   font-size: 0.9em;
 }
+
+/* ---------- Added in step 2 ---------- */
+
+/* The menu bar under the banner. */
+nav {
+  background-color: #14253d;  /* a slightly darker navy than the header */
+  text-align: center;
+  padding: 10px;
+}
+
+/* Each link in the menu. */
+nav a {
+  color: white;
+  text-decoration: none;     /* removes the underline */
+  padding: 8px 16px;
+  margin: 0 4px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ":hover" means "when the mouse is over it". */
+nav a:hover {
+  background-color: #1d3557;
+}
+
+/* Highlights the page you're currently on. */
+nav a.active {
+  background-color: #e63946;
+}
+
+/* Tables, used on the My Station page. */
+table {
+  border-collapse: collapse; /* joins the cell borders into single lines */
+  width: 100%;
+}
+
+th, td {                     /* a comma means "style both of these" */
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #f4f6f8;
+}
+
+.note {
+  color: #666;
+  font-size: 0.9em;
+}
+
+/* Learning Log entries look like the section cards, with a red stripe on the left. */
+.entry {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #e63946;
+}
+
+.entry .date {
+  color: #666;
+  font-size: 0.9em;
+  margin-top: -10px;
+}

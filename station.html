@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Station - K9BAN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>K9BAN</h1>
+    <p class="tagline">Amateur radio station &middot; New ham, learning as I go</p>
+  </header>
+
+  <!--
+    The menu (<nav> means "navigation"). Every page has a copy of this same menu.
+    Each <a href="..."> links to another file in the same folder.
+    class="active" marks the page you're on so the CSS can highlight it.
+  -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="station.html" class="active">My Station</a>
+    <a href="log.html">Learning Log</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+
+    <section>
+      <h2>Station details</h2>
+      <!-- <ul> is a bulleted list, and each <li> is one bullet. -->
+      <ul>
+        <li><strong>Callsign:</strong> K9BAN</li>
+        <li><strong>License class:</strong> Technician</li>
+        <li><strong>Radio:</strong> Yaesu FT-4XR (2 m / 70 cm handheld)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Where I operate</h2>
+      <!--
+        A <table> shows information in rows and columns.
+        <tr> is a row, <th> is a heading cell, and <td> is a normal cell.
+      -->
+      <table>
+        <tr>
+          <th>Location</th>
+          <th>Grid square</th>
+        </tr>
+        <tr>
+          <td>Fountain, CO</td>
+          <td>DM78</td>
+        </tr>
+        <tr>
+          <td>Los Alamos, NM</td>
+          <td>DM65</td>
+        </tr>
+      </table>
+      <p class="note">
+        A grid square is a short code hams use to share roughly where they are.
+      </p>
+    </section>
+
+    <section>
+      <h2>Wish list</h2>
+      <!-- Add gear you want to try here. Delete this section if you'd rather not have it. -->
+      <ul>
+        <li>A better antenna for the handheld</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>73 de K9BAN</p>
+  </footer>
+
+</body>
+</html>
