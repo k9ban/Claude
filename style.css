@@ -15,16 +15,19 @@ body {
 
 /* The banner at the top. */
 header {
-  background-color: #1d3557; /* dark navy blue */
-  color: white;
-  text-align: center;
-  padding: 40px 20px;        /* space inside the box: top/bottom, left/right */
+  background-color: white;   /* white, so the navy and red logo stands out */
+  padding: 20px;             /* space inside the box */
 }
 
 header h1 {
   margin: 0;
-  font-size: 3em;            /* "em" is relative to normal text size: 3x bigger */
-  letter-spacing: 4px;
+}
+
+/* The logo stretches to the full width of the page and keeps its shape. */
+header img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* A "class" lets us style one specific element. In the HTML it's class="tagline". */
@@ -69,7 +72,7 @@ footer {
 
 /* The menu bar under the banner. */
 nav {
-  background-color: #14253d;  /* a slightly darker navy than the header */
+  background-color: #14253d;  /* dark navy menu bar */
   text-align: center;
   padding: 10px;
 }
